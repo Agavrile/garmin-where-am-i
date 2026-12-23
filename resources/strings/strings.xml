@@ -1,0 +1,7 @@
+<strings>
+    <string id="AppName">Where Am I</string>
+    <string id="AcquiringGps">Acquiring GPS...</string>
+    <string id="NoSignal">Waiting for fix</string>
+    <string id="MapTitle">WORLD MAP</string>
+    <string id="DetailTitle">LOCATION</string>
+</strings>

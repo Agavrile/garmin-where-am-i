@@ -1,0 +1,9 @@
+# Connect IQ compiler output and local geographic source data
+bin/
+data_cache/
+
+# Local Python and developer credentials
+__pycache__/
+*.py[cod]
+*.der
+developer_key*
