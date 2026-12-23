@@ -1,5 +1,11 @@
 # Where Am I
 
+<p align="center">
+  <img src="screenshots/01-offline.png" alt="Offline GPS screen" width="160">
+  <img src="screenshots/02-country-cycle.gif" alt="World map and country screens" width="160">
+  <img src="screenshots/04-settlements-cycle.gif" alt="Region and nearby settlements screens" width="160">
+</p>
+
 An offline Garmin Connect IQ watch app for the **Garmin Instinct 3 Solar 45mm**
 (`instinct3solar45mm`). It uses the watch's GPS and bundled geographic data to
 show the current country, a map, and nearby settlements.
@@ -148,6 +154,7 @@ resources/
   json/                       Country, boundary, and settlement data used offline
   drawables/                  Watch launcher icon
   strings/                    App and screen strings
+screenshots/                  Transparent PNGs and cycling screen previews
 scripts/
   build_geodata.py            Current geographic-resource generator
   build_cities.py             Legacy city-data generator
