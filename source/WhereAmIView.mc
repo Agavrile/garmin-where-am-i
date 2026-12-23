@@ -36,6 +36,8 @@ class WhereAmIView extends WatchUi.View {
     private var _country as GeoUtils.CountryMatch?;
     private var _adm1Match as GeoUtils.Adm1Match?;
     private var _top3 as Array<GeoUtils.SettlementResult> = [] as Array<GeoUtils.SettlementResult>;
+    private var _adm1LookupDone as Boolean = false;
+    private var _settlementsLookupDone as Boolean = false;
     private var _metaCache as Array?;
     private var _lastGeoUpdateLat as Double = 999.0d;
     private var _lastGeoUpdateLon as Double = 999.0d;
@@ -187,15 +189,30 @@ class WhereAmIView extends WatchUi.View {
         _lastGeoUpdateLon = _lonDeg;
 
         _country = GeoUtils.findCountryAt(_latDeg, _lonDeg);
-        var c = _country;
-        if (c != null) {
-            var adm1 = GeoDataIndex.loadAdm1(c.iso);
-            if (adm1 != null) {
-                _adm1Match = GeoUtils.findAdm1InLoaded(adm1, _latDeg, _lonDeg);
-            } else {
-                _adm1Match = null;
-            }
+        _adm1Match = null;
+        _adm1LookupDone = false;
+        _top3 = [] as Array<GeoUtils.SettlementResult>;
+        _settlementsLookupDone = false;
+        _selectedIdx = 0;
+    }
+
+    private function _ensureAdm1Lookup() as Void {
+        if (_adm1LookupDone || _country == null) {
+            return;
         }
+        _adm1LookupDone = true;
+        var c = _country as GeoUtils.CountryMatch;
+        var adm1 = GeoDataIndex.loadAdm1(c.iso);
+        if (adm1 != null) {
+            _adm1Match = GeoUtils.findAdm1InLoaded(adm1, _latDeg, _lonDeg);
+        }
+    }
+
+    private function _ensureSettlementsLookup() as Void {
+        if (_settlementsLookupDone || _country == null) {
+            return;
+        }
+        _settlementsLookupDone = true;
         _top3 = GeoUtils.findTop3Nearest(_latDeg, _lonDeg);
         if (_selectedIdx >= _top3.size()) {
             _selectedIdx = 0;
@@ -487,6 +504,7 @@ class WhereAmIView extends WatchUi.View {
         subW as Number,
         subH as Number
     ) as Void {
+        _ensureAdm1Lookup();
         var c = _country as GeoUtils.CountryMatch;
         var adm1 = GeoDataIndex.loadAdm1(c.iso);
         var adm1Match = _adm1Match;
@@ -644,6 +662,7 @@ class WhereAmIView extends WatchUi.View {
         subW as Number,
         subH as Number
     ) as Void {
+        _ensureSettlementsLookup();
         var c = _country as GeoUtils.CountryMatch;
         var adm1Match = _adm1Match;
         var top3 = _top3;

@@ -45,6 +45,10 @@ pressed. A first fix is drawn immediately. Later map redraws are throttled to
 about 2.5 seconds; the geographic lookup is repeated when the reported position
 has moved by at least 0.2 km.
 
+Administrative-boundary lookup is deferred until the Country screen is opened,
+and nearest-settlement lookup is deferred until the Settlements screen is
+opened. Neither lookup runs on every GPS fix while the World screen is active.
+
 The round sub-window is used for GPS-quality bars, a climate label, or an
 estimated walking time, depending on the screen. The walking-time display uses
 a fixed 4.5 km/h pace applied to straight-line distance; it is **not** a route
@@ -150,6 +154,6 @@ scripts/
   build_map.py                Legacy map-data and icon generator
 ```
 
-The manifest version is `1.0.0`. No source-code license file was supplied with
+The manifest version is `1.0.1`. No source-code license file was supplied with
 the project; the absence of one does not grant permission to reuse or
 redistribute the source.
